@@ -1,0 +1,40 @@
+---
+import Project from "./Project.astro"
+import projects from "../../data/projects.json";
+
+
+---
+
+<section class="profile">
+    <figure class="profile-photo">
+        <img
+            src="profile.jpg"
+            alt="Foto de perfil de desarrollador"
+            loading="lazy"
+        />
+    </figure>
+
+    <article class="profile-details">
+        <div>
+            <h2 class="profile-title">
+                Desarrollador Junior Backend / Frontend
+            </h2>
+
+            <p class="profile-description">
+                Desarrollador junior enfocado en la creación de aplicaciones
+                web, APIs REST y soluciones escalables, con interés en buenas
+                prácticas, arquitectura limpia y aprendizaje continuo.
+            </p>
+        </div>
+
+        <div class="profile-links">
+            <a href="https://github.com/tuusuario" target="_blank">GitHub</a>
+            <a href="https://linkedin.com/in/tuusuario" target="_blank"
+                >LinkedIn</a
+            >
+        </div>
+        
+    </article>
+    <Project p={projects}></Project>
+</section>
+

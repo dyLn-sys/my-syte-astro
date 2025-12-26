@@ -1,0 +1,35 @@
+---
+type Project = { name: string;
+  descripcion: string;
+  picture?: string;
+  techList: string[];
+}
+const {p} = Astro.props as {p: Project[]};
+---
+
+<section class="projects">
+    <h2 class=""></h2>
+
+    <!-- LIST PROJECTS -->
+    <div class="projects-flex">
+        {
+            p.map((item) => (
+                <div class="card-project">
+                    <figure class="img-project">
+                        <img src={item.picture} alt="" />
+                    </figure>
+
+                    <div class="content-project">
+                        <h2>{item.name}</h2>
+                        <p>{item.descripcion}</p>
+                        <ul class="tech-list">
+                            {item.techList.map((i) => (
+                                <li>{i}</li>
+                            ))}
+                        </ul>
+                    </div>
+                </div>
+            ))
+        }
+    </div>
+</section>
