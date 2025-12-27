@@ -1,0 +1,70 @@
+---
+import { getBlogList } from '../../data/blog.json';
+
+const posts = await getBlogList();
+const publishedPosts = posts.filter(post => post.published);
+---
+
+<div class="blog-container">
+  {publishedPosts.length === 0 ? (
+    <p class="text-gray-500 text-center py-8">No hay posts publicados aún.</p>
+  ) : (
+    <div class="space-y-6">
+      {publishedPosts.map((post) => (
+      
+        <article 
+          class="blog-post-card p-6 border rounded-lg shadow-sm hover:shadow-md transition-shadow"
+          
+        >
+          <h2 class="text-2xl font-bold text-gray-800 mb-2">
+            {post.title}
+          </h2>
+          
+          <p class="text-gray-600 mb-4">
+            {post.excerpt}
+          </p>
+          
+          {post.tags && post.tags.length > 0 && (
+            <div class="flex flex-wrap gap-2 mb-4">
+              {post.tags.map(tag => (
+                <span 
+                  class="px-3 py-1 bg-blue-100 text-blue-800 text-sm rounded-full"
+            
+                >
+                  #{tag}
+                </span>
+              ))}
+            </div>
+          )}
+          
+          <div class="flex items-center justify-between text-sm text-gray-500">
+            <time datetime={post.createdAt.toISOString()}>
+              {post.createdAt.toLocaleDateString('es-ES', {
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric'
+              })}
+            </time>
+            <a 
+              href={`/blog/${post.id}`}
+              class="text-blue-600 hover:text-blue-800 font-medium"
+            >
+              Leer más →
+            </a>
+          </div>
+        </article>
+      ))}
+    </div>
+  )}
+</div>
+
+<style>
+  .blog-post-card {
+    background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+    border: 1px solid #e2e8f0;
+  }
+  
+  .blog-post-card:hover {
+    border-color: #cbd5e0;
+  }
+</style>

@@ -1,3 +1,8 @@
+---
+import Header from "../layouts/Header.astro";
+import Footer from "../layouts/Footer.astro";
+---
+
 <!doctype html>
 <html lang="es">
   <head>
@@ -8,6 +13,8 @@
   </head>
 
   <body>
+    <Header />
     <slot />
+    <Footer />
   </body>
 </html>
