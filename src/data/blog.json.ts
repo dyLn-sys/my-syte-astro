@@ -4,7 +4,7 @@ export async function getBlogList(): Promise<Blog[]> {
     try {
        
         
-        const url = new URL(import.meta.env.GIST_URL);
+        const url = new URL(import.meta.env.GIST_URL || "https://gist.githubusercontent.com/dyLn-sys/e67f934c9a2fad5686818c76172a6843/raw/3612f050d709026ce4993beb8b56333f23e71129/Blog-post.json");
         url.searchParams.append('t', Date.now().toString());
         
         const response = await fetch(url.toString(), {
