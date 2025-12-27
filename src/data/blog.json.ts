@@ -21,7 +21,7 @@ export async function getBlogList(): Promise<Blog[]> {
         const data = await response.json();
         console.log('✅ Datos recibidos:', Array.isArray(data) ? `${data.length} posts` : 'Objeto');
         
-        // Transformar al tipo Blog CON id
+        // Transformar al tipo Blog 
         return data.map((item: any, index: number): Blog => ({
             id: item.id || `post-${index}`, // ⬅️ Genera id si no existe
             title: item.title || '',
